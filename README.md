@@ -28,7 +28,7 @@ Detection logic is shared by both entry points in
 | `psn_gift_card_alert_bot/bot.py` | Optional local long-running process (pairing, `/status`) |
 | `psn_gift_card_alert_bot/config/products.yaml` | Product list; `enabled: true/false` |
 | `state/state.json` | Persisted observations and last report date (committed; contains no chat id) |
-| `tests/test_core.py` | 274 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback), bounded fetch retries, the enable-candidate signal, the per-website alert quiet window, report totals, message splitting, chat-id isolation, repository config pins |
+| `tests/test_core.py` | 278 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback), bounded fetch retries, the enable-candidate signal, the per-website alert quiet window, report totals, message splitting, chat-id isolation, repository config pins |
 | `requirements.txt` | Runtime dependencies (canonical) |
 | `requirements-dev.txt` | Test dependencies (`pytest`) |
 
@@ -304,6 +304,10 @@ Safety rules that are enforced by the code, not by convention:
 - `RESTOCK` fires only when the previous *known* state was `OUT_OF_STOCK`.
   A baseline discovery (`UNKNOWN → IN_STOCK`) is not reported as a restock.
 - Duplicate alerts are suppressed while the state keeps the same.
+- A **price drop only alerts while the item is in stock.** An out-of-stock
+  seller still advertises a price (Rooter's always-OOS seller quotes ~1.5%
+  under the live one), so a stock-out must not be reported as a deal; the
+  price is still tracked and rides along in the next restock message.
 - **One message per website, then a quiet window.** When several
   denominations of the same retailer alert in one cycle they are merged
   into a single message (one header, one compact line per denomination),
@@ -436,7 +440,8 @@ retries (403/429 never retried; 5xx/connection faults get exactly one
 extra attempt), safety rules (unknown never counts as
 in/out of stock), the enable-candidate re-check (disabled entries with a URL
 warn the run once they read a real status), the per-website alert quiet
-window (one combined message per website, mute across cycles, expiry,
+window (one combined message per website, mute persisted across runs,
+mute across cycles, expiry,
 per-website isolation, failed-send retry, dry-run behaviour,
 `ALERT_QUIET_MINUTES` parsing), Woohoo's ledger failure modes
 (missing stock field, partial reply, fetch failure, unoffered slab,

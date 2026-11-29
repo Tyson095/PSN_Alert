@@ -87,6 +87,32 @@ class TestStatePersistence:
         assert entry["baseline"] is True
         assert "chat_id" not in loaded
 
+    def test_quiet_window_survives_round_trip(self, tmp_path):
+        """A website's mute deadline must not be stripped on reload.
+
+        load_state() keeps only keys present in default_state(); if the
+        quiet window is missing there, every run erases the window the
+        previous run opened and a flapping site messages every cycle.
+        """
+        path = tmp_path / "state.json"
+        state = core.default_state()
+        core.mark_website_alerted(state, "Rooter", T0, minutes=15)
+        core.save_state(state, path)
+
+        loaded = core.load_state(path)
+        assert loaded["alert_quiet_until"]["Rooter"] == "2026-11-08T09:15:00+05:30"
+        assert core.website_is_quiet(loaded, "Rooter",
+                                     "2026-11-08T09:10:00+05:30") is True
+        assert core.website_is_quiet(loaded, "Rooter",
+                                     "2026-11-08T09:20:00+05:30") is False
+
+    def test_corrupt_quiet_window_resets_to_empty(self, tmp_path):
+        path = tmp_path / "state.json"
+        path.write_text(json.dumps({"alert_quiet_until": "oops"}),
+                        encoding="utf-8")
+        state = core.load_state(path)
+        assert state["alert_quiet_until"] == {}
+
     def test_state_is_written_as_valid_json(self, tmp_path):
         path = tmp_path / "state.json"
         core.save_state(core.default_state(), path)
@@ -309,6 +335,31 @@ class TestPriceDrops:
                                   f"2026-11-08T10:0{step}:00+05:30")
             drops += sum(1 for a in state.alerts if a.type == "PRICE_DROP")
         assert drops == 2      # one for 990, one for 985 - not five
+
+    def test_price_drop_while_out_of_stock_is_silent(self):
+        """A seller who cannot be paid still advertises a price.
+
+        Rooter quotes ~1.5% under the live price from an always-OOS
+        seller, so the moment stock runs out the observed price "drops"
+        -- reporting that as a deal is a false notification. The price
+        must still be tracked for the restock message.
+        """
+        first = core.evaluate(product(), None, observation(price=1000.0), T0)
+        second = core.evaluate(product(), first.entry,
+                               observation(status=core.OUT_OF_STOCK,
+                                           price=985.0), T1)
+        assert second.alerts == []
+        assert second.entry["price"] == 985.0
+
+    def test_restock_at_the_lower_price_reports_only_the_restock(self):
+        first = core.evaluate(product(), None, observation(price=1000.0), T0)
+        out = core.evaluate(product(), first.entry,
+                            observation(status=core.OUT_OF_STOCK, price=985.0),
+                            T1)
+        back = core.evaluate(product(), out.entry, observation(price=985.0), T2)
+        assert [a.type for a in back.alerts] == ["RESTOCK"]
+        # The lower price is not lost: it rides along in the restock text.
+        assert "₹985.00" in back.alerts[0].message
 
 
 # =========================================================================== #

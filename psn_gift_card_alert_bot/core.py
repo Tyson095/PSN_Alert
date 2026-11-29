@@ -173,6 +173,10 @@ def default_state() -> dict[str, Any]:
         "last_daily_report_date": "",
         "products": {},
         "events": [],
+        # Per-website mute deadlines (retailer -> ISO timestamp). It must
+        # live in the default: load_state() keeps only keys it finds here,
+        # so a missing key would silently strip the window on every run.
+        "alert_quiet_until": {},
     }
 
 
@@ -204,6 +208,8 @@ def load_state(path: str | Path | None = None) -> dict[str, Any]:
         base["products"] = {}
     if not isinstance(base["events"], list):
         base["events"] = []
+    if not isinstance(base["alert_quiet_until"], dict):
+        base["alert_quiet_until"] = {}
     return base
 
 
@@ -1454,8 +1460,15 @@ def evaluate(product: dict[str, Any], previous: dict[str, Any] | None,
             detail=detail, link=link,
         ))
 
-    # 2. Price drop. Increases are silent.
-    if (isinstance(old_price, (int, float)) and isinstance(new_price, (int, float))
+    # 2. Price drop. Increases are silent, and so is a drop on something
+    #    that cannot be bought: an out-of-stock seller still advertises a
+    #    price (Rooter's always-OOS seller quotes 1.5% under the live one),
+    #    and calling that "cheaper" the moment stock runs out is a false
+    #    notification. The price is still recorded, so a restock at the
+    #    lower price reports it in the RESTOCK message instead.
+    if (new_status == IN_STOCK
+            and isinstance(old_price, (int, float))
+            and isinstance(new_price, (int, float))
             and new_price < old_price):
         alerts.append(Alert(
             "PRICE_DROP",
