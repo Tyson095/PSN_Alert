@@ -7,18 +7,6 @@
   },
   "events": [
     {
-      "at": "2026-11-27T09:27:31+05:30",
-      "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹2000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹2,000.00",
-      "product_id": "woohoo-psn-2000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-11-27T09:29:20+05:30",
-      "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹1000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹1,000.00",
-      "product_id": "woohoo-psn-1000",
-      "type": "RESTOCK"
-    },
-    {
       "at": "2026-11-27T09:29:20+05:30",
       "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹2000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹2,000.00",
       "product_id": "woohoo-psn-2000",
@@ -605,6 +593,18 @@
       "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹5000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹5,000.00",
       "product_id": "woohoo-psn-5000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-05T22:40:39+05:30",
+      "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹3000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹3,000.00",
+      "product_id": "woohoo-psn-3000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-05T22:40:39+05:30",
+      "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹5000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹5,000.00",
+      "product_id": "woohoo-psn-5000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-05",
@@ -926,12 +926,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-12T12:22:19+05:30",
-      "last_changed_at": "2026-12-05T22:39:32+05:30",
+      "last_changed_at": "2026-12-05T22:40:39+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 3000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "woohoo-psn-4000": {
       "baseline": true,
@@ -950,12 +950,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-12T12:22:19+05:30",
-      "last_changed_at": "2026-12-05T22:39:32+05:30",
+      "last_changed_at": "2026-12-05T22:40:39+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 5000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     }
   },
   "version": 1
