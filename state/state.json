@@ -3,15 +3,9 @@
     "Rooter": "2026-12-05T08:03:25+05:30",
     "StanShop": "2026-12-04T06:30:03+05:30",
     "Woohoo": "2026-12-05T22:51:01+05:30",
-    "e2z Store": "2026-12-05T17:49:43+05:30"
+    "e2z Store": "2026-12-06T10:48:38+05:30"
   },
   "events": [
-    {
-      "at": "2026-11-27T09:29:20+05:30",
-      "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹2000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹2,000.00",
-      "product_id": "woohoo-psn-2000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-11-27T09:33:01+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹1000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹1,000.00",
@@ -605,6 +599,12 @@
       "message": "🟢 BACK IN STOCK\nWoohoo PSN ₹5000\nLink: https://www.woohoo.in/playstation-e-gift-instant-voucher\nPrice: ₹5,000.00",
       "product_id": "woohoo-psn-5000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-06T10:33:38+05:30",
+      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹4000\nLink: https://e2zstore.com/product/rs-4000-playstation-network-wallet-top-up/\nPrice: ₹4,000.00",
+      "product_id": "e2z-psn-4000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-06",
@@ -710,12 +710,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-06T04:29:23+05:30",
+      "last_changed_at": "2026-12-06T10:33:38+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 4000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "e2z-psn-5000": {
       "baseline": true,
