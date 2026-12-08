@@ -1,35 +1,11 @@
 {
   "alert_quiet_until": {
     "Rooter": "2026-12-08T09:39:27+05:30",
-    "StanShop": "2026-12-07T21:24:33+05:30",
+    "StanShop": "2026-12-08T11:16:10+05:30",
     "Woohoo": "2026-12-05T22:51:01+05:30",
     "e2z Store": "2026-12-07T12:26:43+05:30"
   },
   "events": [
-    {
-      "at": "2026-11-29T18:48:24+05:30",
-      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹1000\nLink: https://e2zstore.com/product/rs-1000-playstation-network-wallet-top-up/\nPrice: ₹1,000.00",
-      "product_id": "e2z-psn-1000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-11-29T20:26:24+05:30",
-      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹3000\nLink: https://e2zstore.com/product/rs-3000-playstation-network-wallet-top-up/\nPrice: ₹3,000.00",
-      "product_id": "e2z-psn-3000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-11-30T11:01:50+05:30",
-      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹1000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹1,000.00",
-      "product_id": "stan-psn-1000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-11-30T11:01:50+05:30",
-      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹2000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹2,000.00",
-      "product_id": "stan-psn-2000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-11-30T11:01:50+05:30",
       "message": "🟢 BACK IN STOCK\nStanShop PSN ₹3000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹3,000.00",
@@ -605,6 +581,30 @@
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
       "product_id": "rooter-psn-5000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-08T11:01:10+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹1000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹1,000.00",
+      "product_id": "stan-psn-1000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-08T11:01:10+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹2000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹2,000.00",
+      "product_id": "stan-psn-2000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-08T11:01:10+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹3000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹3,000.00",
+      "product_id": "stan-psn-3000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-08T11:01:10+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹4000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹4,000.00",
+      "product_id": "stan-psn-4000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-08",
@@ -854,48 +854,48 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-08T10:18:25+05:30",
+      "last_changed_at": "2026-12-08T11:01:10+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 1000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "stan-psn-2000": {
       "baseline": true,
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-08T10:18:25+05:30",
+      "last_changed_at": "2026-12-08T11:01:10+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 2000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "stan-psn-3000": {
       "baseline": true,
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-08T10:18:25+05:30",
+      "last_changed_at": "2026-12-08T11:01:10+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 3000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "stan-psn-4000": {
       "baseline": true,
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-07T21:32:12+05:30",
+      "last_changed_at": "2026-12-08T11:01:10+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 4000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "woohoo-psn-1000": {
       "baseline": true,
