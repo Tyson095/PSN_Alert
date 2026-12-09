@@ -674,7 +674,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-09T23:32:14+05:30",
+      "last_changed_at": "2026-12-09T23:33:12+05:30",
       "last_error": "",
       "last_known_status": "OUT_OF_STOCK",
       "note": "",
@@ -854,12 +854,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-09T21:25:34+05:30",
+      "last_changed_at": "2026-12-09T23:37:21+05:30",
       "last_error": "",
-      "last_known_status": "IN_STOCK",
+      "last_known_status": "OUT_OF_STOCK",
       "note": "",
       "price": 1000.0,
-      "status": "IN_STOCK"
+      "status": "OUT_OF_STOCK"
     },
     "stan-psn-2000": {
       "baseline": true,
