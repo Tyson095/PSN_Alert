@@ -1151,6 +1151,131 @@ def extract_wc_store_api(html: str, product: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# --------------------------------------------------------------------------- #
+# Hubble
+# --------------------------------------------------------------------------- #
+def extract_hubble(html: str, product: dict[str, Any]) -> dict[str, Any]:
+    """Read one denomination from Hubble's public voucher-product endpoint.
+
+    Hubble's storefront is a JavaScript app; its brand data comes from the
+    same unauthenticated JSON API every visitor's browser calls:
+
+        GET https://api.myhubble.money/v1/store/products/voucher-product/<id>
+
+    A plain GET returns the whole brand record: the sellability ``status``,
+    the orderable amount range with its preset ``denominations``, and the
+    ``rewardDetails`` percentages. Hubble sells digital codes, so the API
+    has no stock counter at all -- the shipped app contains no sold-out
+    vocabulary and its structured data hardcodes schema.org/InStock. The
+    reading rules are therefore:
+
+    * ``status`` other than ``ACTIVE`` -> ``OUT_OF_STOCK``: the store's
+      own explicit sellability flag, not an inference;
+    * the configured denomination outside the orderable range -> ``UNKNOWN``:
+      "not offered" and "out of stock" are different facts (the same rule
+      as a missing JSON-LD offer or an unlisted GYFTR product);
+    * otherwise -> ``IN_STOCK``, priced at face value, with any promotional
+      percentage in ``discount`` so a promo change raises DISCOUNT.
+
+    A response that is not the expected JSON shape raises
+    :class:`ExtractionError`, so a blocked or mangled reply preserves the
+    last known status instead of overwriting it.
+    """
+    try:
+        payload = json.loads(html)
+    except (ValueError, TypeError) as exc:
+        raise ExtractionError(
+            f"voucher-product response is not valid JSON: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise ExtractionError(
+            f"unexpected voucher-product payload ({type(payload).__name__})")
+    brand_status = payload.get("status")
+    if not isinstance(brand_status, str) or not brand_status:
+        raise ExtractionError("voucher-product payload has no brand status")
+
+    if brand_status != "ACTIVE":
+        return {
+            "ok": True, "status": OUT_OF_STOCK, "price": None, "discount": "",
+            "cashback": "", "error": "",
+            "note": f"brand status is {brand_status}",
+        }
+
+    conditions = payload.get("amountConditions")
+    if not isinstance(conditions, dict):
+        return {
+            "ok": True, "status": UNKNOWN, "price": None, "discount": "",
+            "cashback": "", "error": "",
+            "note": "Hubble published no amount conditions for this brand",
+        }
+    try:
+        low = float(conditions.get("minAmount"))
+        high = float(conditions.get("maxAmount"))
+    except (TypeError, ValueError):
+        return {
+            "ok": True, "status": UNKNOWN, "price": None, "discount": "",
+            "cashback": "", "error": "",
+            "note": "Hubble published no usable amount range",
+        }
+
+    denomination = product.get("denomination")
+    try:
+        wanted = float(denomination) if denomination is not None else None
+    except (TypeError, ValueError):
+        wanted = None
+    if wanted is None:
+        return {
+            "ok": True, "status": UNKNOWN, "price": None, "discount": "",
+            "cashback": "", "error": "",
+            "note": "no usable denomination configured for this entry",
+        }
+
+    # The preset list is what the app shows as quick picks; everything else
+    # between minAmount and maxAmount on stepAmount is sold through the
+    # custom-amount input, so an in-range custom amount is orderable too.
+    presets: set[float] = set()
+    if isinstance(conditions.get("denominations"), list):
+        for value in conditions["denominations"]:
+            try:
+                presets.add(float(value))
+            except (TypeError, ValueError):
+                continue
+    try:
+        step = float(conditions.get("stepAmount"))
+    except (TypeError, ValueError):
+        step = 0.0
+    on_step = step <= 0 or abs((wanted - low) % step) < 1e-9
+    if wanted not in presets and not (low <= wanted <= high and on_step):
+        return {
+            "ok": True, "status": UNKNOWN, "price": None, "discount": "",
+            "cashback": "", "error": "",
+            "note": (f"denomination {denomination} not orderable "
+                     f"(Hubble sells {low:,.0f}-{high:,.0f})"),
+        }
+
+    discount_parts: list[str] = []
+    rewards = payload.get("rewardDetails")
+    if isinstance(rewards, list):
+        for reward in rewards:
+            if not isinstance(reward, dict):
+                continue
+            try:
+                pct = float(reward.get("discountPercentage"))
+            except (TypeError, ValueError):
+                continue
+            if pct > 0:
+                discount_parts.append(f"{pct:g}% off")
+
+    return {
+        "ok": True,
+        "status": IN_STOCK,
+        "price": wanted,
+        "discount": ", ".join(discount_parts)[:250],
+        "cashback": "",
+        "error": "",
+        "note": "",
+    }
+
+
 EXTRACTORS = {
     "rooter_rsc": extract_rooter,
     "html_text": extract_html,
@@ -1158,6 +1283,7 @@ EXTRACTORS = {
     "gyftr_api": extract_gyftr,
     "woohoo_api": extract_woohoo,
     "wc_store_api": extract_wc_store_api,
+    "hubble_api": extract_hubble,
 }
 
 

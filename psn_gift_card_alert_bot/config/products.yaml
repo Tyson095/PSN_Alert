@@ -26,6 +26,14 @@
 #                    listed there is OUT_OF_STOCK, an offered denomination
 #                    that is absent is IN_STOCK. Two requests per cycle,
 #                    each shared by all five Woohoo entries.
+#   hubble_api    -> reads Hubble's public voucher-product JSON API, which
+#                    every visitor's browser calls: the brand's sellability
+#                    status, the orderable amount range and any promo
+#                    percentage. Hubble sells digital codes, so there is no
+#                    stock counter at all -- an ACTIVE brand whose range
+#                    covers the denomination reads IN_STOCK, a promo lands
+#                    in discount. One request per cycle, shared by all
+#                    five Hubble entries.
 #
 # Verify an entry before enabling it:
 #   python github_runner.py --dry-run
@@ -694,6 +702,85 @@ products:
     enabled: true
     verification: verified-2026-11-12
     notes: "Same as woohoo-psn-1000."
+
+  # ── Hubble ────────────────────────────────────────────────────────────────
+  # VERIFIED 2026-12-14. Hubble (Gullak Technologies Pvt Ltd, Bengaluru)
+  # sells digital PSN codes in its web store. The store is a JavaScript app;
+  # its brand data comes from the same unauthenticated JSON API every
+  # visitor's browser calls:
+  #   https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+  # A plain GET (no cookie, login, token or challenge) returns the brand
+  # record: status ACTIVE, amountConditions (min 1000, max 5000, step 1,
+  # presets [1000, 2000]) and rewardDetails (discountPercentage 0.0 today,
+  # reward cap 10%). www.myhubble.money/robots.txt publishes "Allow: /";
+  # offers.myhubble.money/robots.txt disallows only its own auth/order
+  # paths; api.myhubble.money publishes no robots.txt rules (the file
+  # itself answers 401, i.e. no policy is published for that host).
+  #
+  # NO STOCK COUNTER EXISTS: Hubble fulfils digital codes on demand. The
+  # shipped app contains no sold-out/out-of-stock vocabulary anywhere in
+  # its 262 bundles, and its structured data hardcodes schema.org/InStock.
+  # So this retailer monitors what is real: brand status (ACTIVE -> sold,
+  # anything else -> OUT_OF_STOCK, an explicit reading) and promo changes
+  # (rewardDetails > 0 -> discount, which raises the DISCOUNT alert).
+  # RESTOCK alerts still work across a status flip. A denomination outside
+  # the orderable range reads UNKNOWN, never OUT_OF_STOCK.
+  #
+  # Rs.3000/4000/5000 are not quick-pick presets but sit inside the
+  # orderable range on the step, i.e. sold through the custom-amount input;
+  # the extractor treats in-range amounts as orderable.
+  #
+  # Purchase limits, for reference: 1 voucher/month, Rs.25,000/month worth.
+  # First run baselines each entry silently.
+  - id: hubble-psn-1000
+    retailer: Hubble
+    denomination: 1000
+    url: https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+    link: https://www.myhubble.money/gift-cards/playstation
+    extractor: hubble_api
+    enabled: true
+    verification: verified-2026-12-14
+    notes: "Verified 2026-12-14: ACTIVE brand, Rs.1000 preset -> IN_STOCK at face value, no promo. First run baselines silently."
+
+  - id: hubble-psn-2000
+    retailer: Hubble
+    denomination: 2000
+    url: https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+    link: https://www.myhubble.money/gift-cards/playstation
+    extractor: hubble_api
+    enabled: true
+    verification: verified-2026-12-14
+    notes: "Verified 2026-12-14: ACTIVE brand, Rs.2000 preset -> IN_STOCK at face value, no promo. First run baselines silently."
+
+  - id: hubble-psn-3000
+    retailer: Hubble
+    denomination: 3000
+    url: https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+    link: https://www.myhubble.money/gift-cards/playstation
+    extractor: hubble_api
+    enabled: true
+    verification: verified-2026-12-14
+    notes: "Verified 2026-12-14: not a quick-pick preset but inside the orderable range (1000-5000 step 1) -> IN_STOCK at face value."
+
+  - id: hubble-psn-4000
+    retailer: Hubble
+    denomination: 4000
+    url: https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+    link: https://www.myhubble.money/gift-cards/playstation
+    extractor: hubble_api
+    enabled: true
+    verification: verified-2026-12-14
+    notes: "Verified 2026-12-14: custom amount inside the orderable range -> IN_STOCK at face value."
+
+  - id: hubble-psn-5000
+    retailer: Hubble
+    denomination: 5000
+    url: https://api.myhubble.money/v1/store/products/voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE
+    link: https://www.myhubble.money/gift-cards/playstation
+    extractor: hubble_api
+    enabled: true
+    verification: verified-2026-12-14
+    notes: "Verified 2026-12-14: maxAmount itself -> IN_STOCK at face value."
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ADDING A NEW RETAILER SAFELY

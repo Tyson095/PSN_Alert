@@ -2502,6 +2502,132 @@ class TestFallbackSource:
 
 
 # =========================================================================== #
+# Hubble: public voucher-product JSON API
+# =========================================================================== #
+class TestHubbleExtractor:
+    """Hubble sells digital codes: no stock counter exists anywhere.
+
+    The brand's own ``status`` and the orderable amount range are the
+    readings. An ACTIVE brand whose range covers the denomination is
+    IN_STOCK, an explicit non-ACTIVE status is OUT_OF_STOCK, and a
+    denomination outside the range is "not offered" -- UNKNOWN, never a
+    fake stockout (the GYFTR/JSON-LD rule).
+    """
+
+    @staticmethod
+    def _payload(status="ACTIVE", min_amount=1000, max_amount=5000,
+                 step=1, denominations=(1000, 2000), rewards=()):
+        return json.dumps({
+            "externalId": "01HFBM1T0MZ8C3M7PDRWRA8TKE",
+            "brandKey": "playstation",
+            "name": "Playstation",
+            "status": status,
+            "type": "GIFT_CARD",
+            "amountConditions": {
+                "minAmount": min_amount, "maxAmount": max_amount,
+                "defaultAmount": 1000, "denominations": list(denominations),
+                "stepAmount": step,
+            },
+            "rewardDetails": [
+                {"discountPercentage": pct, "rewardType": kind}
+                for pct, kind in rewards
+            ],
+        })
+
+    @staticmethod
+    def _run(payload, denomination=1000):
+        return core.extract_hubble(
+            payload, {"denomination": denomination, "extractor": "hubble_api"})
+
+    def test_registered_in_extractors(self):
+        assert core.EXTRACTORS["hubble_api"] is core.extract_hubble
+
+    def test_active_preset_denomination_reads_in_stock_at_face_value(self):
+        result = self._run(self._payload(), denomination=1000)
+        assert result["ok"] is True
+        assert result["status"] == core.IN_STOCK
+        assert result["price"] == 1000.0
+        assert result["discount"] == ""
+
+    def test_custom_amount_inside_the_range_reads_in_stock(self):
+        # Rs.3000/4000/5000 are not quick-pick presets but are sold through
+        # the custom-amount input (min 1000, max 5000, step 1).
+        for denomination in (3000, 4000, 5000):
+            result = self._run(self._payload(), denomination=denomination)
+            assert result["status"] == core.IN_STOCK, denomination
+            assert result["price"] == float(denomination)
+
+    def test_denomination_outside_the_range_is_unknown_not_out_of_stock(self):
+        result = self._run(self._payload(), denomination=7000)
+        assert result["status"] == core.UNKNOWN
+        assert result["price"] is None
+        assert "not orderable" in result["note"]
+
+    def test_off_step_denomination_is_unknown(self):
+        # Inside the range but not reachable from minAmount on the step.
+        result = self._run(self._payload(min_amount=1000, step=500),
+                           denomination=1250)
+        assert result["status"] == core.UNKNOWN
+
+    def test_non_active_brand_is_out_of_stock(self):
+        # The store's own sellability flag: an explicit reading, not an
+        # inference, so it counts as a real status.
+        result = self._run(self._payload(status="INACTIVE"), denomination=1000)
+        assert result["status"] == core.OUT_OF_STOCK
+        assert "INACTIVE" in result["note"]
+
+    def test_promo_percentage_lands_in_discount(self):
+        result = self._run(self._payload(rewards=((5.0, "PREPAID"),)),
+                           denomination=1000)
+        assert result["status"] == core.IN_STOCK
+        assert result["discount"] == "5% off"
+
+    def test_zero_percent_reward_is_no_discount(self):
+        result = self._run(self._payload(rewards=((0.0, "PREPAID"),)),
+                           denomination=1000)
+        assert result["discount"] == ""
+
+    def test_missing_amount_conditions_is_unknown(self):
+        payload = json.dumps({"status": "ACTIVE"})
+        result = self._run(payload, denomination=1000)
+        assert result["status"] == core.UNKNOWN
+        assert "amount conditions" in result["note"]
+
+    def test_unusable_amount_range_is_unknown(self):
+        result = self._run(self._payload(min_amount="free", max_amount=5000),
+                           denomination=1000)
+        assert result["status"] == core.UNKNOWN
+        assert "amount range" in result["note"]
+
+    def test_invalid_json_raises_to_preserve_the_last_status(self):
+        with pytest.raises(core.ExtractionError):
+            self._run("<html>blocked</html>", denomination=1000)
+
+    def test_wrong_shape_raises_to_preserve_the_last_status(self):
+        with pytest.raises(core.ExtractionError):
+            self._run(json.dumps(["not", "a", "brand"]), denomination=1000)
+        with pytest.raises(core.ExtractionError):
+            self._run(json.dumps({"brandKey": "playstation"}), denomination=1000)
+
+    def test_promo_change_raises_the_discount_alert_once(self):
+        product = {"id": "hubble-psn-1000", "retailer": "Hubble",
+                   "denomination": 1000,
+                   "url": "https://api.myhubble.money/v1/store/products/"
+                          "voucher-product/01HFBM1T0MZ8C3M7PDRWRA8TKE",
+                   "extractor": "hubble_api"}
+        quiet = core.evaluate(product, None, self._run(self._payload()), T0)
+        assert quiet.alerts == []                      # baseline, silent
+        promo = core.evaluate(
+            product, quiet.entry,
+            self._run(self._payload(rewards=((5.0, "PREPAID"),))), T1)
+        assert [a.type for a in promo.alerts] == ["DISCOUNT"]
+        again = core.evaluate(
+            product, promo.entry,
+            self._run(self._payload(rewards=((5.0, "PREPAID"),))), T2)
+        assert again.alerts == []                      # deduplicated
+
+
+# =========================================================================== #
 # fetch_html(): bounded retries for transient faults only
 # =========================================================================== #
 class TestFetchRetry:
@@ -2804,19 +2930,22 @@ class TestRepositoryConfig:
         # GYFTR 4 (its Rs.4000 card does not exist; see below)
         "gyftr-psn-1000", "gyftr-psn-2000", "gyftr-psn-3000",
         "gyftr-psn-5000",
+        # Hubble 5 (all five amounts sit inside its orderable range)
+        "hubble-psn-1000", "hubble-psn-2000", "hubble-psn-3000",
+        "hubble-psn-4000", "hubble-psn-5000",
     }
 
     @pytest.fixture
     def products(self):
         return core.load_products()
 
-    def test_configured_count_is_40(self, products):
-        # The 40-entry baseline: Rooter, e2z Store, StanShop, Woohoo, GYFTR
-        # and the blocked-retailer placeholders.
-        assert len(products) == 40
+    def test_configured_count_is_45(self, products):
+        # The 45-entry baseline: Rooter, e2z Store, StanShop, Woohoo, GYFTR,
+        # Hubble and the blocked-retailer placeholders.
+        assert len(products) == 45
 
-    def test_enabled_count_is_24(self, products):
-        assert len(core.enabled_products(products)) == 24
+    def test_enabled_count_is_29(self, products):
+        assert len(core.enabled_products(products)) == 29
 
     def test_enabled_set_is_exactly_the_verified_entries(self, products):
         enabled = {p["id"] for p in core.enabled_products(products)}

@@ -28,7 +28,7 @@ Detection logic is shared by both entry points in
 | `psn_gift_card_alert_bot/bot.py` | Optional local long-running process (pairing, `/status`) |
 | `psn_gift_card_alert_bot/config/products.yaml` | Product list; `enabled: true/false` |
 | `state/state.json` | Persisted observations and last report date (committed; contains no chat id) |
-| `tests/test_core.py` | 278 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback), bounded fetch retries, the enable-candidate signal, the per-website alert quiet window, report totals, message splitting, chat-id isolation, repository config pins |
+| `tests/test_core.py` | 291 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback, Hubble's voucher-product API), bounded fetch retries, the enable-candidate signal, the per-website alert quiet window, report totals, message splitting, chat-id isolation, repository config pins |
 | `requirements.txt` | Runtime dependencies (canonical) |
 | `requirements-dev.txt` | Test dependencies (`pytest`) |
 
@@ -188,10 +188,10 @@ should show a dispatch roughly every five minutes.
 
 ### What a cycle costs
 
-- **Retailers:** one request per distinct URL — 11 requests across 5 hosts
+- **Retailers:** one request per distinct URL — 12 requests across 6 hosts
   per cycle, with a 2-second pause between real requests. Entries that share
   a page (Rooter's five variants, StanShop's four, Woohoo's five, GYFTR's
-  four) are fetched once, not once each.
+  four, Hubble's five) are fetched once, not once each.
 - **GitHub:** the repository is public, so Actions minutes are unlimited. A
   cycle takes about 30 seconds, comfortably inside a 5-minute window.
 - Nothing here bypasses CAPTCHA, authentication or anti-bot protection.
@@ -332,12 +332,14 @@ Safety rules that are enforced by the code, not by convention:
 | **Paytm** | ❌ Disabled | Search returns a generic marketing page; no server-rendered listings. |
 | **GYFTR** (`www.gyftr.com`) | ✅ **Enabled, verified** | The PlayStation brand page is live (brand id 753, published), but its HTML is an empty Next.js shell: denominations, prices and a per-product `stock_left` count come from the site's own unauthenticated JSON feed (`api.gyftr.com/gyftrapi/api/v1/brand/detail/sony-playstation`), which answers a plain GET with the `Origin`/`Referer` its own JavaScript sends. Neither host's `robots.txt` restricts it; no cookie, credential or challenge is involved. The feed listed zero products when first checked (2026-11-11) and listed four again on **2026-11-22**: Rs.1000 (`stock_left` 0 → `OUT_OF_STOCK`), Rs.2000 (7), Rs.3000 (5), Rs.5000 (3) — each read back from the live feed before enabling, so **4 entries are enabled** and their first run seeds baselines silently. GYFTR publishes no Rs.4000 PlayStation card: that entry stays **disabled** as an enable-candidate — it shares the enabled entries' feed URL (no extra request) and the runner annotates the run the moment it reads a real status there. |
 | **Woohoo** (`www.woohoo.in`) | ✅ **Enabled, verified** | The product page is server-rendered and embeds `window.__INITIAL_STATE` with the offered slabs (`price.denominations` = Rs.1000–5000 for `sku B2CEGVGBPS001`, `upc.id` 7864) — but no stock field at all; the default slab display and the quantity limit are configuration, not stock. Stock comes from the site's own unauthenticated ledger `GET /proxy/locale/en-in/product/inventories?searchCriteria…entityId=<upc>`, whose direction is proven by the shipped bundle: returned rows land in `outOfStockDenominations` and cart items listed there are blocked ("Item is out of stock"), the selector switches away from a listed slab, and normally-purchasable control brands return an empty list. `robots.txt` disallows only `/en-in/`; no cookie, login or checkout is involved. Checked live 2026-11-12: **all five PlayStation slabs currently read OUT_OF_STOCK** (ledger rows dated 2026-11-05…09). 5 entries enabled (Rs.1000–Rs.5000) after a dry-run confirmed real statuses; their first observation seeded baselines, so the first stock transition will alert. |
+| **Hubble** (`api.myhubble.money`) | ✅ **Enabled, verified** | Hubble (Gullak Technologies Pvt Ltd) sells digital PSN codes in a JavaScript storefront; the brand record comes from the same unauthenticated JSON API every visitor's browser calls (`/v1/store/products/voucher-product/<id>`) — a plain GET with no cookie, login, token or challenge returns the sellability `status`, the orderable amount range (min Rs.1000, max Rs.5000, step 1, presets Rs.1000/2000) and `rewardDetails` percentages. `www` robots.txt publishes `Allow: /`; the API host publishes no rules. **No stock counter exists**: the shipped app contains no sold-out vocabulary anywhere in its 262 bundles and its structured data hardcodes `schema.org/InStock` — Hubble fulfils digital codes on demand. So the reading rules are: `ACTIVE` + denomination inside the range → `IN_STOCK` at face value; any other explicit brand status → `OUT_OF_STOCK` (a real RESTOCK cycle across a status flip); a promo percentage → the `DISCOUNT` alert; a denomination outside the range → `UNKNOWN`, never a fake stockout. Rs.3000/4000/5000 are custom amounts inside the range rather than quick-pick presets. 5 entries enabled after live verification on 2026-12-14; first run baselines silently. |
 
-**24 entries are enabled across 5 retailers** (Rooter 5, e2z 6, StanShop 4,
-Woohoo 5, GYFTR 4), all PlayStation only. 40 entries are configured in total;
-the other 16 stay disabled (GYFTR's unlisted Rs.4000 card, Games The Shop 5,
-Amazon 5, Paytm 5) until each data path can be read reliably from the runner.
-No third-party provider has been signed up for or paid for.
+**29 entries are enabled across 6 retailers** (Rooter 5, e2z 6, StanShop 4,
+Woohoo 5, GYFTR 4, Hubble 5), all PlayStation only. 45 entries are configured
+in total; the other 16 stay disabled (GYFTR's unlisted Rs.4000 card,
+Games The Shop 5, Amazon 5, Paytm 5) until each data path can be read
+reliably from the runner. No third-party provider has been signed up for or
+paid for.
 
 ### Why Cloudflare bypass tools are not used
 
@@ -383,8 +385,8 @@ test against the live page):
    be scoped to the exact denomination — otherwise "out of stock" for one
    variant can be read as stock for another.
 
-No working product URLs or selectors were invented. The 24 enabled entries
-(Rooter, e2z Store, StanShop, Woohoo, GYFTR) were each checked against
+No working product URLs or selectors were invented. The 29 enabled entries
+(Rooter, e2z Store, StanShop, Woohoo, GYFTR, Hubble) were each checked against
 the live page before `enabled: true` was set. GYFTR's four enabled entries
 were read back from its live feed entry by entry on 2026-11-22 — three
 in stock, the Rs.1000 card sold out, all as real statuses rather than
@@ -429,9 +431,9 @@ python -m pytest
 ```
 
 Covers state persistence, stock transitions (including
-`OUT → UNKNOWN → IN`), price drops, duplicate suppression, the six extractors
+`OUT → UNKNOWN → IN`), price drops, duplicate suppression, the seven extractors
 (`rooter_rsc`, `html_text`, `jsonld_offers`, `gyftr_api`, `woohoo_api`,
-`wc_store_api`),
+`wc_store_api`, `hubble_api`),
 class-based availability, the e2z Store API fallback (read only after the
 primary page fails; both payload shapes; absent → `UNKNOWN` never
 `OUT_OF_STOCK`; a cached primary
@@ -445,7 +447,7 @@ mute across cycles, expiry,
 per-website isolation, failed-send retry, dry-run behaviour,
 `ALERT_QUIET_MINUTES` parsing), Woohoo's ledger failure modes
 (missing stock field, partial reply, fetch failure, unoffered slab,
-per-cycle request sharing), the repository config pins (40 configured / 24
+per-cycle request sharing), the repository config pins (45 configured / 29
 enabled, exact enabled set, GYFTR's unlisted Rs.4000 staying disabled, its
 enabled entries sharing one feed URL), report scheduling, money parsing and
 token scrubbing.
