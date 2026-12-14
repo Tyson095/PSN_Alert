@@ -789,6 +789,66 @@
       "price": null,
       "status": "UNKNOWN"
     },
+    "hubble-psn-1000": {
+      "baseline": true,
+      "cashback": "",
+      "discount": "",
+      "first_seen_at": "2026-12-14T22:22:33+05:30",
+      "last_changed_at": "2026-12-14T22:22:33+05:30",
+      "last_error": "",
+      "last_known_status": "IN_STOCK",
+      "note": "",
+      "price": 1000.0,
+      "status": "IN_STOCK"
+    },
+    "hubble-psn-2000": {
+      "baseline": true,
+      "cashback": "",
+      "discount": "",
+      "first_seen_at": "2026-12-14T22:22:33+05:30",
+      "last_changed_at": "2026-12-14T22:22:33+05:30",
+      "last_error": "",
+      "last_known_status": "IN_STOCK",
+      "note": "",
+      "price": 2000.0,
+      "status": "IN_STOCK"
+    },
+    "hubble-psn-3000": {
+      "baseline": true,
+      "cashback": "",
+      "discount": "",
+      "first_seen_at": "2026-12-14T22:22:33+05:30",
+      "last_changed_at": "2026-12-14T22:22:33+05:30",
+      "last_error": "",
+      "last_known_status": "IN_STOCK",
+      "note": "",
+      "price": 3000.0,
+      "status": "IN_STOCK"
+    },
+    "hubble-psn-4000": {
+      "baseline": true,
+      "cashback": "",
+      "discount": "",
+      "first_seen_at": "2026-12-14T22:22:33+05:30",
+      "last_changed_at": "2026-12-14T22:22:33+05:30",
+      "last_error": "",
+      "last_known_status": "IN_STOCK",
+      "note": "",
+      "price": 4000.0,
+      "status": "IN_STOCK"
+    },
+    "hubble-psn-5000": {
+      "baseline": true,
+      "cashback": "",
+      "discount": "",
+      "first_seen_at": "2026-12-14T22:22:33+05:30",
+      "last_changed_at": "2026-12-14T22:22:33+05:30",
+      "last_error": "",
+      "last_known_status": "IN_STOCK",
+      "note": "",
+      "price": 5000.0,
+      "status": "IN_STOCK"
+    },
     "rooter-psn-1000": {
       "baseline": true,
       "cashback": "",
