@@ -273,8 +273,9 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(delay)
 
     # ------------------------------------------------------------------ #
-    # Deliver this cycle's alerts: one combined message per website, then
-    # that website is quiet for ALERT_QUIET_MINUTES (default 15) so a
+    # Deliver this cycle's alerts: ONE message for the whole run -- each
+    # website contributing its own labelled section -- then every website
+    # in that message is quiet for ALERT_QUIET_MINUTES (default 15), so a
     # flapping or slow-moving site cannot message every cycle.
     # ------------------------------------------------------------------ #
     def _deliver(text: str) -> bool:

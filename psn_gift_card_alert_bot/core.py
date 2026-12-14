@@ -1719,14 +1719,15 @@ def mark_website_alerted(state: dict[str, Any], retailer: str, now: str,
 
 
 def combine_alerts(alerts: list[Alert]) -> str:
-    """Merge one website's same-run alerts into a single Telegram message.
+    """Render one website's same-run alerts as a single message section.
 
     Several denominations usually flip together and the buyer wants one
     notification, not five: same-type alerts collapse into one header, one
     label line and one compact line per denomination. Mixed types (a
     restock beside a price drop) keep their own sections, and any alert
     lacking structured detail falls back to its original message so no
-    information can be lost.
+    information can be lost. :func:`dispatch_alerts` joins the sections of
+    several websites into the run's one message.
     """
     sections: list[str] = []
     seen: list[str] = []
@@ -1755,20 +1756,24 @@ def dispatch_alerts(state: dict[str, Any],
                     now: str,
                     deliver: Callable[[str], bool],
                     dry_run: bool = False) -> tuple[int, int]:
-    """Send at most one message per website, honouring its quiet window.
+    """Send at most one message per run, honouring each website's window.
 
-    Alerts raised for a website inside its window are suppressed (the
+    Alerts raised for a website inside its quiet window are suppressed (the
     caller has already recorded them in ``state``), so the next in-stock
-    event *after* the window notifies again. Returns
-    ``(messages, alerts_suppressed)``.
+    event *after* the window notifies again. Every website that still has
+    alerts is then merged into ONE Telegram message -- several retailers
+    flipping in the same cycle must not become several notifications --
+    with each website keeping its own labelled section. Returns
+    ``(messages, alerts_suppressed)``, where ``messages`` is 0 or 1.
 
-    The window only opens after ``deliver`` reports success: a failed
-    Telegram send is retried next cycle instead of being swallowed. Dry
-    runs evaluate the window for an accurate preview but neither deliver
-    nor open it.
+    The window of every website *in the delivered message* only opens after
+    ``deliver`` reports success: a failed Telegram send opens nothing, so
+    the next cycle starts from an unmuted state instead of swallowing the
+    notification. Dry runs evaluate the windows for an accurate preview but
+    neither deliver nor open them.
     """
-    messages = 0
     suppressed = 0
+    pending: list[tuple[str, list[Alert]]] = []
     for retailer, alerts in alerts_by_retailer.items():
         if not alerts:
             continue
@@ -1778,22 +1783,33 @@ def dispatch_alerts(state: dict[str, Any],
                      state.get("alert_quiet_until", {}).get(retailer))
             suppressed += len(alerts)
             continue
-        message = alerts[0].message if len(alerts) == 1 else combine_alerts(alerts)
-        if dry_run:
-            log.info("      dry run: would send %d alert(s) for %s as one message",
-                     len(alerts), retailer)
-            messages += 1
-            continue
-        if deliver(message):
+        pending.append((retailer, alerts))
+
+    if not pending:
+        return 0, suppressed
+
+    # One message total: each website contributes its own section (a single
+    # alert keeps its full original text, several collapse via combine_alerts).
+    message = "\n\n".join(
+        alerts[0].message if len(alerts) == 1 else combine_alerts(alerts)
+        for _, alerts in pending
+    )
+    total = sum(len(alerts) for _, alerts in pending)
+    retailers = ", ".join(retailer for retailer, _ in pending)
+
+    if dry_run:
+        log.info("      dry run: would send 1 message with %d alert(s) (%s)",
+                 total, retailers)
+        return 1, suppressed
+    if deliver(message):
+        for retailer, _ in pending:
             mark_website_alerted(state, retailer, now)
-            messages += 1
-            log.info("      sent %d alert(s) for %s as one message; "
-                     "quiet for %s min", len(alerts), retailer,
-                     alert_quiet_minutes())
-        else:
-            log.warning("      alert for %s not delivered; quiet window "
-                        "not opened", retailer)
-    return messages, suppressed
+        log.info("      sent 1 message with %d alert(s) (%s); quiet "
+                 "for %s min", total, retailers, alert_quiet_minutes())
+        return 1, suppressed
+    log.warning("      alerts for %s not delivered; quiet windows not opened",
+                retailers)
+    return 0, suppressed
 
 
 # --------------------------------------------------------------------------- #

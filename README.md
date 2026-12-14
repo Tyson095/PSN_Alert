@@ -28,7 +28,7 @@ Detection logic is shared by both entry points in
 | `psn_gift_card_alert_bot/bot.py` | Optional local long-running process (pairing, `/status`) |
 | `psn_gift_card_alert_bot/config/products.yaml` | Product list; `enabled: true/false` |
 | `state/state.json` | Persisted observations and last report date (committed; contains no chat id) |
-| `tests/test_core.py` | 291 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback, Hubble's voucher-product API), bounded fetch retries, the enable-candidate signal, the per-website alert quiet window, report totals, message splitting, chat-id isolation, repository config pins |
+| `tests/test_core.py` | 295 tests for state, transitions, dedup, extractors (incl. GYFTR's JSON feed, Woohoo's inventory ledger, e2z's Store API fallback, Hubble's voucher-product API), bounded fetch retries, the enable-candidate signal, one-message-per-run dispatch with per-website quiet windows, report totals, message splitting, chat-id isolation, repository config pins |
 | `requirements.txt` | Runtime dependencies (canonical) |
 | `requirements-dev.txt` | Test dependencies (`pytest`) |
 
@@ -308,15 +308,19 @@ Safety rules that are enforced by the code, not by convention:
   seller still advertises a price (Rooter's always-OOS seller quotes ~1.5%
   under the live one), so a stock-out must not be reported as a deal; the
   price is still tracked and rides along in the next restock message.
-- **One message per website, then a quiet window.** When several
-  denominations of the same retailer alert in one cycle they are merged
-  into a single message (one header, one compact line per denomination),
-  and that website is then muted for `ALERT_QUIET_MINUTES` (default 15;
-  `0` disables). State keeps tracking silently through the window, so the
-  next in-stock event *after* it expires notifies again — a site whose
-  stock flaps every few minutes cannot message every cycle. The window
-  only opens after the message was actually delivered; a failed Telegram
-  send is retried next cycle instead of being swallowed.
+- **One message per run, then per-website quiet windows.** Every website
+  that alerts in a cycle contributes one labelled section to a **single**
+  Telegram message: several denominations of one retailer collapse into one
+  header and one compact line per denomination, and several retailers
+  flipping together still produce one notification, not two. Each website
+  in that message is then muted for `ALERT_QUIET_MINUTES` (default 15;
+  `0` disables), independently — a muted website's alerts are held back
+  while the others still notify. State keeps tracking silently through the
+  window, so the next in-stock event *after* it expires notifies again — a
+  site whose stock flaps every few minutes cannot message every cycle. The
+  windows only open after the message was actually delivered; a failed
+  Telegram send opens none, so the next cycle starts unmuted instead of
+  swallowing the notification.
 
 ---
 
@@ -441,8 +445,9 @@ failure is replayed instead of re-asking the endpoint), bounded fetch
 retries (403/429 never retried; 5xx/connection faults get exactly one
 extra attempt), safety rules (unknown never counts as
 in/out of stock), the enable-candidate re-check (disabled entries with a URL
-warn the run once they read a real status), the per-website alert quiet
-window (one combined message per website, mute persisted across runs,
+warn the run once they read a real status), the alert dispatch (one
+message per run across all retailers, each with its own section, mute
+persisted across runs,
 mute across cycles, expiry,
 per-website isolation, failed-send retry, dry-run behaviour,
 `ALERT_QUIET_MINUTES` parsing), Woohoo's ledger failure modes

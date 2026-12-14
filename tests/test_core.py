@@ -2884,6 +2884,62 @@ class TestDispatchAlerts:
             lambda t: True, dry_run=True)
         assert (messages, suppressed) == (0, 2)
 
+    def test_two_retailers_share_one_message(self):
+        """Several websites flipping in one cycle = one notification total."""
+        state: dict = {}
+        delivered, deliver = self._collector()
+        alerts = {**self._alerts("Rooter"), **self._alerts("StanShop")}
+        messages, suppressed = core.dispatch_alerts(
+            state, alerts, self.NOW, deliver)
+        assert (messages, suppressed) == (1, 0)
+        assert len(delivered) == 1
+        # Each website keeps its own labelled section in the shared message.
+        assert "Rooter PSN" in delivered[0]
+        assert "StanShop PSN" in delivered[0]
+        # The single send opens both websites' quiet windows.
+        quiet = state["alert_quiet_until"]
+        assert "Rooter" in quiet and "StanShop" in quiet
+
+    def test_quiet_retailer_is_left_out_of_the_single_message(self):
+        state: dict = {}
+        core.mark_website_alerted(state, "Rooter", self.NOW, minutes=15)
+        delivered, deliver = self._collector()
+        alerts = {**self._alerts("Rooter"), **self._alerts("StanShop"),
+                  **self._alerts("Hubble")}
+        messages, suppressed = core.dispatch_alerts(
+            state, alerts, "2026-11-22T13:05:00+05:30", deliver)
+        assert (messages, suppressed) == (1, 2)
+        assert len(delivered) == 1
+        assert "Rooter" not in delivered[0]           # muted website is out
+        assert "StanShop PSN" in delivered[0]
+        assert "Hubble PSN" in delivered[0]
+        # The muted website keeps its original window; the others opened one.
+        quiet = state["alert_quiet_until"]
+        assert quiet["Rooter"] == "2026-11-22T13:15:00+05:30"
+        assert quiet["StanShop"] == "2026-11-22T13:20:00+05:30"
+
+    def test_failed_send_opens_no_window_for_any_retailer(self):
+        state: dict = {}
+        alerts = {**self._alerts("Rooter"), **self._alerts("StanShop")}
+        messages, _ = core.dispatch_alerts(
+            state, alerts, self.NOW, lambda t: False)
+        assert messages == 0
+        assert not state.get("alert_quiet_until")
+        # Nothing muted: the next cycle may send immediately.
+        messages, _ = core.dispatch_alerts(
+            state, alerts, "2026-11-22T13:01:00+05:30", lambda t: True)
+        assert messages == 1
+
+    def test_dry_run_counts_one_message_for_several_retailers(self):
+        state: dict = {}
+        delivered, deliver = self._collector()
+        alerts = {**self._alerts("Rooter"), **self._alerts("Hubble")}
+        messages, suppressed = core.dispatch_alerts(
+            state, alerts, self.NOW, deliver, dry_run=True)
+        assert (messages, suppressed) == (1, 0)
+        assert delivered == []
+        assert not state.get("alert_quiet_until")
+
     def test_evaluate_stamps_structured_alert_context(self):
         product = {"id": "rooter-psn-1000", "retailer": "Rooter",
                    "denomination": 1000, "url": "https://x.test/p",

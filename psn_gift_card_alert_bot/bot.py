@@ -167,8 +167,9 @@ def monitor_all() -> None:
     now = core.now_iso(TZ)
     entries = state.setdefault("products", {})
     alerts: list[core.Alert] = []
-    # Grouped per website: one combined message, then a quiet window --
-    # identical to github_runner.py (see core.dispatch_alerts).
+    # Grouped per website for its labelled section; dispatch merges every
+    # website into one message for the run -- identical to github_runner.py
+    # (see core.dispatch_alerts).
     alerts_by_retailer: dict[str, list[core.Alert]] = {}
 
     for product in products:
