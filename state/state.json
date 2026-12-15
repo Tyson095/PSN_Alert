@@ -1,23 +1,11 @@
 {
   "alert_quiet_until": {
-    "Rooter": "2026-12-15T11:28:06+05:30",
-    "StanShop": "2026-12-14T21:39:41+05:30",
+    "Rooter": "2026-12-15T11:29:05+05:30",
+    "StanShop": "2026-12-15T11:29:05+05:30",
     "Woohoo": "2026-12-09T09:17:11+05:30",
     "e2z Store": "2026-12-14T22:47:25+05:30"
   },
   "events": [
-    {
-      "at": "2026-12-08T09:24:27+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹3000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹3,000.00",
-      "product_id": "rooter-psn-3000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-12-08T09:24:27+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹4000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹4,000.00",
-      "product_id": "rooter-psn-4000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-12-08T09:24:27+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
@@ -577,33 +565,45 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-15T11:13:06+05:30",
+      "at": "2026-12-15T11:14:05+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹1000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹1,000.00",
       "product_id": "rooter-psn-1000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-15T11:13:06+05:30",
+      "at": "2026-12-15T11:14:05+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹2000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹2,000.00",
       "product_id": "rooter-psn-2000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-15T11:13:06+05:30",
+      "at": "2026-12-15T11:14:05+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹3000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹3,000.00",
       "product_id": "rooter-psn-3000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-15T11:13:06+05:30",
+      "at": "2026-12-15T11:14:05+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹4000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹4,000.00",
       "product_id": "rooter-psn-4000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-15T11:13:06+05:30",
+      "at": "2026-12-15T11:14:05+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
       "product_id": "rooter-psn-5000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-15T11:14:05+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹1000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹1,000.00",
+      "product_id": "stan-psn-1000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-15T11:14:05+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹4000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹4,000.00",
+      "product_id": "stan-psn-4000",
       "type": "RESTOCK"
     }
   ],
@@ -854,7 +854,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-08T21:14:55+05:30",
-      "last_changed_at": "2026-12-15T11:13:06+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -866,7 +866,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-08T21:14:55+05:30",
-      "last_changed_at": "2026-12-15T11:13:06+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -878,7 +878,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-08T21:14:55+05:30",
-      "last_changed_at": "2026-12-15T11:13:06+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -890,7 +890,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-08T21:14:55+05:30",
-      "last_changed_at": "2026-12-15T11:13:06+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -902,7 +902,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-08T21:14:55+05:30",
-      "last_changed_at": "2026-12-15T11:13:06+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -914,12 +914,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-14T21:31:31+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 1000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "stan-psn-2000": {
       "baseline": true,
@@ -950,12 +950,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-14T21:31:31+05:30",
+      "last_changed_at": "2026-12-15T11:14:05+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 4000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "woohoo-psn-1000": {
       "baseline": true,
