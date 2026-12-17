@@ -3,7 +3,7 @@
     "Rooter": "2026-12-16T12:42:36+05:30",
     "StanShop": "2026-12-17T22:17:10+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
-    "e2z Store": "2026-12-17T23:18:43+05:30"
+    "e2z Store": "2026-12-17T23:19:40+05:30"
   },
   "events": [
     {
@@ -589,21 +589,21 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-17T23:03:43+05:30",
+      "at": "2026-12-17T23:04:40+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹4000\nLink: https://e2zstore.com/product/rs-4000-playstation-network-wallet-top-up/\nPrice: ₹4,000.00",
       "product_id": "e2z-psn-4000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-17T23:09:37+05:30",
-      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹5000\nLink: https://e2zstore.com/product/rs-5000-playstation-store-gift-card-wallet-top-up/\nPrice: ₹5,000.00",
-      "product_id": "e2z-psn-5000",
+      "at": "2026-12-17T23:10:43+05:30",
+      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹3000\nLink: https://e2zstore.com/product/rs-3000-playstation-network-wallet-top-up/\nPrice: ₹3,000.00",
+      "product_id": "e2z-psn-3000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-17T23:12:07+05:30",
-      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹3000\nLink: https://e2zstore.com/product/rs-3000-playstation-network-wallet-top-up/\nPrice: ₹3,000.00",
-      "product_id": "e2z-psn-3000",
+      "at": "2026-12-17T23:10:43+05:30",
+      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹5000\nLink: https://e2zstore.com/product/rs-5000-playstation-store-gift-card-wallet-top-up/\nPrice: ₹5,000.00",
+      "product_id": "e2z-psn-5000",
       "type": "RESTOCK"
     }
   ],
@@ -675,7 +675,7 @@
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
       "last_changed_at": "2026-12-14T22:32:25+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-1000-playstation-network-wallet-top-up",
+      "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
       "price": 1000.0,
@@ -687,7 +687,7 @@
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
       "last_changed_at": "2026-12-14T22:32:25+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-2000-playstation-network-wallet-top-up",
+      "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
       "price": 2000.0,
@@ -698,8 +698,8 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-17T23:12:07+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-3000-playstation-network-wallet-top-up",
+      "last_changed_at": "2026-12-17T23:10:43+05:30",
+      "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
       "price": 3000.0,
@@ -710,8 +710,8 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-17T23:03:43+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-4000-playstation-network-wallet-top-up",
+      "last_changed_at": "2026-12-17T23:04:40+05:30",
+      "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
       "price": 4000.0,
@@ -722,8 +722,8 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-17T23:09:37+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-5000-playstation-store-gift-card-wallet-top-up",
+      "last_changed_at": "2026-12-17T23:10:43+05:30",
+      "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
       "price": 5000.0,
@@ -735,7 +735,7 @@
       "discount": "",
       "first_seen_at": "2026-11-10T17:18:21+05:30",
       "last_changed_at": "2026-11-10T17:18:21+05:30",
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://e2zstore.com/wp-json/wc/store/v1/products/rs-7000-sony-playstation-store-gift-card-wallet-top-up",
+      "last_error": "",
       "last_known_status": "OUT_OF_STOCK",
       "note": "",
       "price": 7000.0,
