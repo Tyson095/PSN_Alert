@@ -1,23 +1,11 @@
 {
   "alert_quiet_until": {
     "Rooter": "2026-12-16T12:42:36+05:30",
-    "StanShop": "2026-12-20T11:32:01+05:30",
+    "StanShop": "2026-12-20T11:30:38+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
     "e2z Store": "2026-12-17T23:19:40+05:30"
   },
   "events": [
-    {
-      "at": "2026-12-09T20:29:26+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
-      "product_id": "rooter-psn-5000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-12-09T20:34:14+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹1000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹1,000.00",
-      "product_id": "rooter-psn-1000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-12-09T20:34:14+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹2000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹2,000.00",
@@ -595,13 +583,25 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-20T11:17:01+05:30",
+      "at": "2026-12-20T11:15:38+05:30",
       "message": "🟢 BACK IN STOCK\nStanShop PSN ₹1000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹1,000.00",
       "product_id": "stan-psn-1000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-20T11:17:01+05:30",
+      "at": "2026-12-20T11:15:38+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹4000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹4,000.00",
+      "product_id": "stan-psn-4000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-20T11:22:06+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹1000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹1,000.00",
+      "product_id": "stan-psn-1000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-20T11:22:06+05:30",
       "message": "🟢 BACK IN STOCK\nStanShop PSN ₹4000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹4,000.00",
       "product_id": "stan-psn-4000",
       "type": "RESTOCK"
@@ -914,7 +914,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-20T11:17:01+05:30",
+      "last_changed_at": "2026-12-20T11:22:06+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -950,7 +950,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-20T11:17:01+05:30",
+      "last_changed_at": "2026-12-20T11:22:06+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
