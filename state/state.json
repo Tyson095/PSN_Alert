@@ -1,17 +1,11 @@
 {
   "alert_quiet_until": {
     "Rooter": "2026-12-22T16:42:53+05:30",
-    "StanShop": "2026-12-25T18:54:52+05:30",
+    "StanShop": "2026-12-25T23:27:02+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
     "e2z Store": "2026-12-23T21:40:52+05:30"
   },
   "events": [
-    {
-      "at": "2026-12-14T11:23:31+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹3000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹3,000.00",
-      "product_id": "rooter-psn-3000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-12-14T11:23:31+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹4000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹4,000.00",
@@ -605,6 +599,12 @@
       "message": "🟢 BACK IN STOCK\nStanShop PSN ₹4000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹4,000.00",
       "product_id": "stan-psn-4000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-25T23:12:02+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹3000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹3,000.00",
+      "product_id": "stan-psn-3000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-25",
@@ -938,7 +938,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-25T22:45:08+05:30",
+      "last_changed_at": "2026-12-25T23:14:00+05:30",
       "last_error": "",
       "last_known_status": "OUT_OF_STOCK",
       "note": "",
