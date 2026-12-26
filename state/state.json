@@ -1,17 +1,11 @@
 {
   "alert_quiet_until": {
     "Rooter": "2026-12-26T12:44:55+05:30",
-    "StanShop": "2026-12-26T18:49:09+05:30",
+    "StanShop": "2026-12-26T19:45:52+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
     "e2z Store": "2026-12-23T21:40:52+05:30"
   },
   "events": [
-    {
-      "at": "2026-12-14T22:32:25+05:30",
-      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹1000\nLink: https://e2zstore.com/product/rs-1000-playstation-network-wallet-top-up/\nPrice: ₹1,000.00",
-      "product_id": "e2z-psn-1000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-12-14T22:32:25+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹2000\nLink: https://e2zstore.com/product/rs-2000-playstation-network-wallet-top-up/\nPrice: ₹2,000.00",
@@ -605,6 +599,12 @@
       "message": "🟢 BACK IN STOCK\nStanShop PSN ₹3000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹3,000.00",
       "product_id": "stan-psn-3000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-26T19:30:52+05:30",
+      "message": "🟢 BACK IN STOCK\nStanShop PSN ₹3000\nLink: https://www.stanshop.co/playstation-psn-gift-card-in-india\nPrice: ₹3,000.00",
+      "product_id": "stan-psn-3000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-26",
@@ -938,12 +938,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-26T19:29:37+05:30",
+      "last_changed_at": "2026-12-26T19:30:52+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 3000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "stan-psn-4000": {
       "baseline": true,
