@@ -3,21 +3,9 @@
     "Rooter": "2026-12-29T00:21:18+05:30",
     "StanShop": "2026-12-28T16:20:11+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
-    "e2z Store": "2026-12-27T07:55:37+05:30"
+    "e2z Store": "2026-12-29T08:27:32+05:30"
   },
   "events": [
-    {
-      "at": "2026-12-26T12:29:55+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹3000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹3,000.00",
-      "product_id": "rooter-psn-3000",
-      "type": "RESTOCK"
-    },
-    {
-      "at": "2026-12-26T12:29:55+05:30",
-      "message": "🟢 BACK IN STOCK\nRooter PSN ₹4000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹4,000.00",
-      "product_id": "rooter-psn-4000",
-      "type": "RESTOCK"
-    },
     {
       "at": "2026-12-26T12:29:55+05:30",
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
@@ -605,6 +593,18 @@
       "message": "🟢 BACK IN STOCK\nRooter PSN ₹5000\nLink: https://shop.rooter.gg/product/playstation-gift-cards\nPrice: ₹5,000.00",
       "product_id": "rooter-psn-5000",
       "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-29T08:12:32+05:30",
+      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹1000\nLink: https://e2zstore.com/product/rs-1000-playstation-network-wallet-top-up/\nPrice: ₹1,000.00",
+      "product_id": "e2z-psn-1000",
+      "type": "RESTOCK"
+    },
+    {
+      "at": "2026-12-29T08:12:32+05:30",
+      "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹2000\nLink: https://e2zstore.com/product/rs-2000-playstation-network-wallet-top-up/\nPrice: ₹2,000.00",
+      "product_id": "e2z-psn-2000",
+      "type": "RESTOCK"
     }
   ],
   "last_daily_report_date": "2026-12-28",
@@ -674,24 +674,24 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-28T12:07:03+05:30",
+      "last_changed_at": "2026-12-29T08:12:32+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 1000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "e2z-psn-2000": {
       "baseline": true,
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-28T23:36:38+05:30",
+      "last_changed_at": "2026-12-29T08:12:32+05:30",
       "last_error": "",
-      "last_known_status": "OUT_OF_STOCK",
+      "last_known_status": "IN_STOCK",
       "note": "",
       "price": 2000.0,
-      "status": "OUT_OF_STOCK"
+      "status": "IN_STOCK"
     },
     "e2z-psn-3000": {
       "baseline": true,
