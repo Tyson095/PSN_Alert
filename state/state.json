@@ -3,7 +3,7 @@
     "Rooter": "2026-12-29T00:21:18+05:30",
     "StanShop": "2026-12-28T16:20:11+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
-    "e2z Store": "2026-12-29T08:27:32+05:30"
+    "e2z Store": "2026-12-29T08:28:36+05:30"
   },
   "events": [
     {
@@ -595,13 +595,13 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-29T08:12:32+05:30",
+      "at": "2026-12-29T08:13:36+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹1000\nLink: https://e2zstore.com/product/rs-1000-playstation-network-wallet-top-up/\nPrice: ₹1,000.00",
       "product_id": "e2z-psn-1000",
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-29T08:12:32+05:30",
+      "at": "2026-12-29T08:13:36+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹2000\nLink: https://e2zstore.com/product/rs-2000-playstation-network-wallet-top-up/\nPrice: ₹2,000.00",
       "product_id": "e2z-psn-2000",
       "type": "RESTOCK"
@@ -674,7 +674,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-29T08:12:32+05:30",
+      "last_changed_at": "2026-12-29T08:13:36+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
@@ -686,7 +686,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-29T08:12:32+05:30",
+      "last_changed_at": "2026-12-29T08:13:36+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
