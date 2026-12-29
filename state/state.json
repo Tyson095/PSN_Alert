@@ -3,7 +3,7 @@
     "Rooter": "2026-12-29T16:15:20+05:30",
     "StanShop": "2026-12-29T11:22:26+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
-    "e2z Store": "2026-12-29T19:11:21+05:30"
+    "e2z Store": "2026-12-29T19:10:17+05:30"
   },
   "events": [
     {
@@ -601,7 +601,7 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2026-12-29T18:56:21+05:30",
+      "at": "2026-12-29T18:55:17+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹5000\nLink: https://e2zstore.com/product/rs-5000-playstation-store-gift-card-wallet-top-up/\nPrice: ₹5,000.00",
       "product_id": "e2z-psn-5000",
       "type": "RESTOCK"
@@ -698,7 +698,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-29T17:58:22+05:30",
+      "last_changed_at": "2026-12-29T17:57:19+05:30",
       "last_error": "",
       "last_known_status": "OUT_OF_STOCK",
       "note": "",
@@ -722,7 +722,7 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2026-12-29T18:56:21+05:30",
+      "last_changed_at": "2026-12-29T18:55:17+05:30",
       "last_error": "",
       "last_known_status": "IN_STOCK",
       "note": "",
