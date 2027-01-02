@@ -3,7 +3,7 @@
     "Rooter": "2027-01-02T18:12:19+05:30",
     "StanShop": "2027-01-02T11:16:36+05:30",
     "Woohoo": "2026-12-17T12:29:27+05:30",
-    "e2z Store": "2027-01-02T18:27:27+05:30"
+    "e2z Store": "2027-01-02T18:26:29+05:30"
   },
   "events": [
     {
@@ -601,7 +601,7 @@
       "type": "RESTOCK"
     },
     {
-      "at": "2027-01-02T18:12:27+05:30",
+      "at": "2027-01-02T18:11:29+05:30",
       "message": "🟢 BACK IN STOCK\ne2z Store PSN ₹2000\nLink: https://e2zstore.com/product/rs-2000-playstation-network-wallet-top-up/\nPrice: ₹2,000.00",
       "product_id": "e2z-psn-2000",
       "type": "RESTOCK"
@@ -686,12 +686,12 @@
       "cashback": "",
       "discount": "",
       "first_seen_at": "2026-11-09T22:21:55+05:30",
-      "last_changed_at": "2027-01-02T18:12:27+05:30",
+      "last_changed_at": "2027-01-02T18:13:27+05:30",
       "last_error": "",
-      "last_known_status": "IN_STOCK",
+      "last_known_status": "OUT_OF_STOCK",
       "note": "",
       "price": 2000.0,
-      "status": "IN_STOCK"
+      "status": "OUT_OF_STOCK"
     },
     "e2z-psn-3000": {
       "baseline": true,
